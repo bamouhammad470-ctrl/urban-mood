@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--um-black:#0A0A0A;--um-white:#FAFAF8;--um-gold:#C9A84C;--um-gold-light:#F0D78C;
+--um-cream:#F5F0E8;--um-gray:#888787;--um-dark-gray:#2A2A2A;--um-red:#D84040;
+--um-green:#2E7D52;--bg:#FAFAF8;--text:#0A0A0A;--muted:#888;--border:#E5E0D8;
+--card-bg:#FFFFFF;--surface:#F5F0E8;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+h1,h2,h3,h4,.brand{font-family:'Syne',sans-serif}
+
+/* NAVBAR */
+nav{background:var(--um-black);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--um-gold);letter-spacing:2px}
+.nav-links{display:flex;gap:4px}
+.nav-btn{background:none;border:none;color:#ccc;padding:8px 14px;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .2s;display:flex;align-items:center;gap:6px}
+.nav-btn:hover,.nav-btn.active{background:rgba(201,168,76,.15);color:var(--um-gold)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.cart-btn{background:var(--um-gold);color:var(--um-black);border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;gap:6px;letter-spacing:.5px}
+.cart-count{background:var(--um-red);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 56px)}
+.page.active{display:block}
+
+/* HOME PAGE */
+/* HERO */
+.hero{background:var(--um-black);padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 60% 40%,rgba(201,168,76,.08) 0%,transparent 60%)}
+.hero-tag{display:inline-block;background:rgba(201,168,76,.15);color:var(--um-gold);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:1px;margin-bottom:16px;font-family:'DM Sans',sans-serif;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,64px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 span{color:var(--um-gold)}
+.hero p{color:#aaa;font-size:16px;max-width:480px;margin:0 auto 32px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--um-gold);color:var(--um-black);border:none;padding:14px 28px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;letter-spacing:.5px;transition:all .2s}
+.btn-primary:hover{background:var(--um-gold-light)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:14px 28px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:14px;transition:all .2s}
+.btn-outline:hover{border-color:var(--um-gold);color:var(--um-gold)}
+
+/* BANNER */
+.promo-banner{background:linear-gradient(135deg,#C9A84C 0%,#8B6914 100%);padding:14px 20px;text-align:center;color:var(--um-black)}
+.promo-banner span{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;letter-spacing:.5px}
+.promo-code{background:rgba(0,0,0,.15);padding:2px 10px;border-radius:4px;font-weight:800;font-size:13px;margin:0 4px}
+
+/* CATEGORIES */
+.section{padding:36px 20px}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.section-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
+.see-all{color:var(--um-gold);font-size:13px;cursor:pointer;font-weight:500;background:none;border:none}
+.cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{background:var(--card-bg);border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;cursor:pointer;text-align:center;min-width:90px;transition:all .2s;flex-shrink:0}
+.cat:hover,.cat.active{border-color:var(--um-gold);background:rgba(201,168,76,.06)}
+.cat i{font-size:22px;color:var(--um-gold);display:block;margin-bottom:6px}
+.cat span{font-size:11px;font-weight:600;font-family:'Syne',sans-serif;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+
+/* FLASH SALE */
+.flash-section{background:var(--um-black);padding:28px 20px}
+.flash-header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.flash-badge{background:var(--um-red);color:#fff;padding:4px 10px;border-radius:6px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px}
+.flash-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff}
+.flash-timer{margin-left:auto;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 14px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px}
+.timer-box{background:var(--um-gold);color:var(--um-black);padding:2px 8px;border-radius:4px;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;min-width:32px;text-align:center}
+
+/* PRODUCTS GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.product-card{background:var(--card-bg);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s;border:1px solid var(--border)}
+.product-card:hover{transform:translateY(-3px)}
+.product-img{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.product-badge{position:absolute;top:8px;left:8px;background:var(--um-red);color:#fff;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;font-family:'Syne',sans-serif}
+.badge-new{background:var(--um-green)}
+.badge-hot{background:var(--um-gold);color:var(--um-black)}
+.product-wish{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.9);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:#ccc;transition:all .2s}
+.product-wish.liked{color:var(--um-red)}
+.product-info{padding:10px 12px}
+.product-name{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;color:var(--text);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-brand{font-size:11px;color:var(--muted);margin-bottom:6px}
+.product-price{display:flex;align-items:baseline;gap:6px}
+.price-current{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--um-gold)}
+.price-old{font-size:11px;color:var(--muted);text-decoration:line-through}
+.product-rating{display:flex;align-items:center;gap:3px;margin-top:4px;font-size:11px;color:var(--muted)}
+.stars{color:#F5A623}
+.add-btn{width:100%;background:var(--um-black);color:var(--um-gold);border:none;padding:8px;border-radius:0 0 12px 12px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;letter-spacing:.5px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.add-btn:hover{background:var(--um-gold);color:var(--um-black)}
+
+/* DARK PRODUCT CARD (flash) */
+.flash-card{background:#1A1A1A;border-color:#333}
+.flash-card .product-name{color:#fff}
+.flash-card .product-brand{color:#888}
+.flash-card .add-btn{background:rgba(201,168,76,.15);border-top:1px solid #2A2A2A}
+.flash-card .add-btn:hover{background:var(--um-gold);color:var(--um-black)}
+
+/* CART DRAWER */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-start;justify-content:flex-end}
+.cart-overlay.open{display:flex}
+.cart-drawer{background:var(--bg);width:min(380px,100vw);height:100vh;overflow-y:auto;padding:20px;animation:slideIn .25s ease}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.cart-title{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:center}
+.cart-item-img{width:56px;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--surface);flex-shrink:0}
+.cart-item-name{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;margin-bottom:2px}
+.cart-item-price{font-family:'Syne',sans-serif;font-weight:700;color:var(--um-gold);font-size:14px}
+.qty-control{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{background:var(--surface);border:none;width:24px;height:24px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cart-total{padding:16px 0;border-top:2px solid var(--um-gold)}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
+.total-amount{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--um-gold)}
+.pay-methods{display:flex;gap:8px;margin:16px 0}
+.pay-btn{flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:12px;transition:all .2s;text-align:center}
+.pay-btn:hover,.pay-btn.selected{border-color:var(--um-gold);background:rgba(201,168,76,.08);color:var(--um-gold)}
+.checkout-btn{width:100%;background:var(--um-gold);color:var(--um-black);border:none;padding:16px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px}
+.whatsapp-btn{width:100%;background:#25D366;color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* PRODUCT DETAIL */
+#page-detail .section{padding:20px}
+.back-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:500;margin-bottom:16px;padding:0}
+.detail-img{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:100px;background:var(--surface);border-radius:16px;position:relative;margin-bottom:20px}
+.detail-badge{position:absolute;top:12px;left:12px;background:var(--um-red);color:#fff;padding:4px 12px;border-radius:6px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px}
+.detail-brand{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.detail-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;line-height:1.2}
+.detail-rating{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.detail-price{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+.detail-price-now{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--um-gold)}
+.detail-price-old{font-size:16px;color:var(--muted);text-decoration:line-through}
+.detail-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.options-label{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:8px;display:block}
+.size-options,.color-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.size-opt{background:var(--surface);border:1.5px solid var(--border);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:12px;transition:all .2s}
+.size-opt.sel,.color-opt.sel{border-color:var(--um-gold);background:rgba(201,168,76,.1)}
+.color-opt{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid var(--border);transition:all .2s}
+.color-opt.sel{border-color:var(--um-gold)}
+.share-btns{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.share-btn{padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:none;cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;color:var(--text)}
+.sb-wa{border-color:#25D366;color:#25D366}
+.sb-fb{border-color:#1877F2;color:#1877F2}
+.sb-tt{border-color:#000;color:var(--text)}
+.sb-ig{border-color:#E1306C;color:#E1306C}
+
+/* REVIEWS */
+.review-card{background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.reviewer-name{font-family:'Syne',sans-serif;font-weight:700;font-size:13px}
+.review-date{font-size:11px;color:var(--muted)}
+.review-text{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ADMIN DASHBOARD */
+#page-admin .section{padding:20px}
+.admin-header{background:var(--um-black);padding:20px;margin-bottom:0}
+.admin-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--um-gold);margin-bottom:4px}
+.admin-sub{color:#888;font-size:13px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:14px}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.stat-value{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+.stat-change{font-size:11px;margin-top:2px;font-weight:500}
+.stat-up{color:var(--um-green)}
+.stat-down{color:var(--um-red)}
+
+/* ORDERS TABLE */
+.orders-section{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.orders-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.orders-head-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px}
+.order-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);font-size:12px}
+.order-row:last-child{border-bottom:none}
+.order-id{font-family:'Syne',sans-serif;font-weight:700;color:var(--um-gold);min-width:60px}
+.order-client{font-weight:500;flex:1}
+.order-amount{font-family:'Syne',sans-serif;font-weight:700;color:var(--text);min-width:70px;text-align:right}
+.status-badge{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;font-family:'Syne',sans-serif;white-space:nowrap}
+.status-done{background:#E6F4EC;color:#2E7D52}
+.status-ship{background:#FFF3E0;color:#E65100}
+.status-wait{background:#E8F0FE;color:#1A73E8}
+.status-cancel{background:#FCE8E8;color:#D84040}
+
+/* REVENUE CHART */
+.chart-container{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px}
+.chart-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:16px}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px}
+.bar-wrapper{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{background:var(--um-gold);border-radius:4px 4px 0 0;width:100%;transition:height .3s;min-height:4px}
+.bar-label{font-size:10px;color:var(--muted);font-weight:500}
+.bar-val{font-size:9px;color:var(--muted)}
+
+/* ADD PRODUCT FORM */
+.form-section{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.form-section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:6px;color:var(--um-gold)}
+.form-field{margin-bottom:12px}
+.form-label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.form-input{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border .2s}
+.form-input:focus{border-color:var(--um-gold)}
+.form-select{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;cursor:pointer}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.img-upload{border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--surface)}
+.img-upload:hover{border-color:var(--um-gold)}
+.img-upload i{font-size:32px;color:var(--muted);display:block;margin-bottom:8px}
+.img-upload p{font-size:12px;color:var(--muted)}
+.save-btn{width:100%;background:var(--um-gold);color:var(--um-black);border:none;padding:14px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--um-black);color:var(--um-gold);padding:12px 20px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;z-index:500;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;border:1px solid rgba(201,168,76,.3)}
+.toast.show{opacity:1}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--um-black);display:flex;height:56px;z-index:150;border-top:1px solid rgba(201,168,76,.15)}
+.bn-btn{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#666;transition:all .2s}
+.bn-btn.active{color:var(--um-gold)}
+.bn-btn i{font-size:20px}
+.bn-label{font-size:9px;font-weight:600;font-family:'Syne',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+
+.pb{padding-bottom:70px}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">URBAN MOOD</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home')"><i class="ti ti-home"></i></button>
+    <button class="nav-btn" onclick="showPage('catalog')"><i class="ti ti-grid-dots"></i></button>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="toggleSearch()" style="color:#ccc"><i class="ti ti-search"></i></button>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="ti ti-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SEARCH BAR -->
+<div id="searchBar" style="display:none;background:var(--um-black);padding:10px 16px;position:sticky;top:56px;z-index:99">
+  <div style="display:flex;gap:8px;align-items:center">
+    <input id="searchInput" class="form-input" placeholder="Rechercher produits, marques..." style="flex:1;background:#1A1A1A;border-color:#333;color:#fff" oninput="filterProducts(this.value)">
+    <select class="form-select" style="width:120px;background:#1A1A1A;border-color:#333;color:#fff;padding:10px 8px">
+      <option>Tous</option><option>Vêtements</option><option>Chaussures</option><option>Parfums</option><option>Accessoires</option><option>Électronique</option>
+    </select>
+  </div>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active pb" id="page-home">
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    <span>🔥 SOLDES D'ÉTÉ — Jusqu'à -50% • Code promo <span class="promo-code">MOOD25</span> = -25% sur tout</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">✦ Collection 2025</div>
+    <h1>Le Style,<br><span>Livré chez vous</span></h1>
+    <p>Mode, beauté, tech & lifestyle. Tout ce dont vous avez besoin, en un seul endroit.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('catalog')">Explorer la boutique</button>
+      <button class="btn-outline" onclick="showPage('catalog')">Nos nouveautés →</button>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Catégories</h2>
+    </div>
+    <div class="cats">
+      <div class="cat active" onclick="filterCat('all',this)"><i class="ti ti-layout-grid"></i><span>Tout</span></div>
+      <div class="cat" onclick="filterCat('Vêtements',this)"><i class="ti ti-shirt"></i><span>Mode</span></div>
+      <div class="cat" onclick="filterCat('Chaussures',this)"><i class="ti ti-shoe"></i><span>Shoes</span></div>
+      <div class="cat" onclick="filterCat('Parfums',this)"><i class="ti ti-droplet"></i><span>Parfums</span></div>
+      <div class="cat" onclick="filterCat('Cosmétiques',this)"><i class="ti ti-sparkles"></i><span>Beauty</span></div>
+      <div class="cat" onclick="filterCat('Accessoires',this)"><i class="ti ti-diamond"></i><span>Bijoux</span></div>
+      <div class="cat" onclick="filterCat('Électronique',this)"><i class="ti ti-device-mobile"></i><span>Tech</span></div>
+    </div>
+  </div>
+
+  <!-- FLASH SALES -->
+  <div class="flash-section">
+    <div class="flash-header">
+      <div class="flash-badge"><i class="ti ti-bolt" style="font-size:13px"></i> FLASH</div>
+      <div class="flash-title">Offres Limitées</div>
+      <div class="flash-timer">
+        <i class="ti ti-clock" style="font-size:14px"></i>
+        <span class="timer-box" id="th">02</span>:
+        <span class="timer-box" id="tm">47</span>:
+        <span class="timer-box" id="ts">33</span>
+      </div>
+    </div>
+    <div class="products-grid" id="flashGrid"></div>
+  </div>
+
+  <!-- POPULAR -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">⭐ Meilleures Ventes</h2>
+      <button class="see-all" onclick="showPage('catalog')">Voir tout</button>
+    </div>
+    <div class="products-grid" id="popularGrid"></div>
+  </div>
+
+  <!-- NEW ARRIVALS -->
+  <div class="section" style="background:var(--surface);margin:0">
+    <div class="section-header">
+      <h2 class="section-title">✨ Nouveautés</h2>
+      <button class="see-all" onclick="showPage('catalog')">Voir tout</button>
+    </div>
+    <div class="products-grid" id="newGrid"></div>
+  </div>
+
+</div>
+
+<!-- ===== CATALOG PAGE ===== -->
+<div class="page pb" id="page-catalog">
+  <div class="section" style="padding-top:20px">
+    <h2 class="section-title" style="margin-bottom:16px">Catalogue</h2>
+    <div class="cats" style="margin-bottom:20px">
+      <div class="cat active" onclick="filterCat('all',this)"><i class="ti ti-layout-grid"></i><span>Tout</span></div>
+      <div class="cat" onclick="filterCat('Vêtements',this)"><i class="ti ti-shirt"></i><span>Mode</span></div>
+      <div class="cat" onclick="filterCat('Chaussures',this)"><i class="ti ti-shoe"></i><span>Shoes</span></div>
+      <div class="cat" onclick="filterCat('Parfums',this)"><i class="ti ti-droplet"></i><span>Parfums</span></div>
+      <div class="cat" onclick="filterCat('Cosmétiques',this)"><i class="ti ti-sparkles"></i><span>Beauty</span></div>
+      <div class="cat" onclick="filterCat('Accessoires',this)"><i class="ti ti-diamond"></i><span>Bijoux</span></div>
+      <div class="cat" onclick="filterCat('Électronique',this)"><i class="ti ti-device-mobile"></i><span>Tech</span></div>
+    </div>
+    <div class="products-grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL PAGE ===== -->
+<div class="page pb" id="page-detail">
+  <div class="section">
+    <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i> Retour</button>
+    <div class="detail-img" id="detailImg">
+      <span class="detail-badge" id="detailBadge">-30%</span>
+      <span id="detailEmoji">👗</span>
+    </div>
+    <div class="detail-brand" id="detailBrand">MARQUE</div>
+    <div class="detail-name" id="detailName">Nom du produit</div>
+    <div class="detail-rating">
+      <span class="stars">★★★★★</span>
+      <span id="detailRating">4.8</span>
+      <span id="detailReviews">(124 avis)</span>
+    </div>
+    <div class="detail-price">
+      <span class="detail-price-now" id="detailPrice">25 000 FCFA</span>
+      <span class="detail-price-old" id="detailOld">35 000 FCFA</span>
+    </div>
+    <div class="detail-desc" id="detailDesc">Description du produit.</div>
+
+    <span class="options-label">Taille</span>
+    <div class="size-options">
+      <div class="size-opt sel">XS</div>
+      <div class="size-opt" onclick="selOpt(this,'.size-opt')">S</div>
+      <div class="size-opt" onclick="selOpt(this,'.size-opt')">M</div>
+      <div class="size-opt" onclick="selOpt(this,'.size-opt')">L</div>
+      <div class="size-opt" onclick="selOpt(this,'.size-opt')">XL</div>
+    </div>
+
+    <span class="options-label">Couleur</span>
+    <div class="color-options" id="colorOpts"></div>
+
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn-primary" style="flex:1;border-radius:10px" id="detailAddBtn" onclick="addCurrentToCart()"><i class="ti ti-shopping-bag"></i> Ajouter au panier</button>
+      <button style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:18px" onclick="toggleWish()">🤍</button>
+    </div>
+
+    <div class="share-btns">
+      <button class="share-btn sb-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+      <button class="share-btn sb-fb"><i class="ti ti-brand-facebook"></i> Facebook</button>
+      <button class="share-btn sb-tt"><i class="ti ti-brand-tiktok"></i> TikTok</button>
+      <button class="share-btn sb-ig"><i class="ti ti-brand-instagram"></i> Instagram</button>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin:16px 0 12px">Avis clients</h3>
+    <div id="detailReviewsBlock"></div>
+
+    <button class="whatsapp-btn"><i class="ti ti-brand-whatsapp"></i> Contacter le vendeur sur WhatsApp</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div class="page pb" id="page-admin">
+  <div class="admin-header">
+    <div class="admin-title">Tableau de bord</div>
+    <div class="admin-sub">Urban Mood — Boutique Principale</div>
+  </div>
+  <div class="section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><i class="ti ti-currency-dollar" style="font-size:13px;color:var(--um-gold)"></i> Revenus</div>
+        <div class="stat-value">1 248 500</div>
+        <div class="stat-change stat-up">↑ +18% ce mois</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="ti ti-package" style="font-size:13px;color:var(--um-gold)"></i> Commandes</div>
+        <div class="stat-value">347</div>
+        <div class="stat-change stat-up">↑ +12 aujourd'hui</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="ti ti-users" style="font-size:13px;color:var(--um-gold)"></i> Clients</div>
+        <div class="stat-value">2 184</div>
+        <div class="stat-change stat-up">↑ +34 nouveaux</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="ti ti-shirt" style="font-size:13px;color:var(--um-gold)"></i> Produits</div>
+        <div class="stat-value">89</div>
+        <div class="stat-change stat-down">↓ 4 ruptures</div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">Revenus — 7 derniers jours (FCFA)</div>
+      <div class="bar-chart" id="revenueChart"></div>
+    </div>
+
+    <div class="orders-section">
+      <div class="orders-head">
+        <div class="orders-head-title">Commandes récentes</div>
+        <select class="form-select" style="width:120px;padding:6px 8px;font-size:12px">
+          <option>Toutes</option><option>En attente</option><option>Livraison</option><option>Terminé</option>
+        </select>
+      </div>
+      <div id="ordersTable"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title"><i class="ti ti-plus" style="font-size:16px"></i> Ajouter un produit</div>
+      <div class="form-field">
+        <label class="form-label">Nom du produit</label>
+        <input class="form-input" placeholder="Ex: Robe d'été floral...">
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Prix (FCFA)</label>
+          <input class="form-input" placeholder="25000" type="number">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Stock</label>
+          <input class="form-input" placeholder="50" type="number">
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Catégorie</label>
+        <select class="form-select">
+          <option>Vêtements</option><option>Chaussures</option><option>Parfums</option><option>Cosmétiques</option><option>Accessoires</option><option>Électronique</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Description</label>
+        <textarea class="form-input" rows="3" placeholder="Décrivez le produit..."></textarea>
+      </div>
+      <div class="img-upload" style="margin-bottom:12px">
+        <i class="ti ti-photo-plus"></i>
+        <p>Ajouter photos & vidéos</p>
+        <p style="font-size:10px;margin-top:4px;color:#aaa">PNG, JPG, MP4 jusqu'à 50MB</p>
+      </div>
+      <button class="save-btn"><i class="ti ti-check"></i> Publier le produit</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOnBg(event)">
+  <div class="cart-drawer">
+    <div class="cart-title">
+      Mon Panier
+      <button onclick="toggleCart()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted)"><i class="ti ti-x"></i></button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartEmpty" style="text-align:center;padding:40px 20px;color:var(--muted)">
+      <i class="ti ti-shopping-bag" style="font-size:48px;display:block;margin-bottom:12px"></i>
+      <p>Votre panier est vide</p>
+    </div>
+    <div id="cartTotalSection" style="display:none">
+      <div class="cart-total">
+        <div class="cart-total-row"><span>Sous-total</span><span id="subTotal">0 FCFA</span></div>
+        <div class="cart-total-row"><span>Livraison</span><span style="color:var(--um-green)">Gratuite</span></div>
+        <div class="cart-total-row" style="margin-top:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px">
+          <span>Total</span><span class="total-amount" id="totalAmt">0 FCFA</span>
+        </div>
+      </div>
+      <div style="margin:12px 0">
+        <input class="form-input" placeholder="Code promo (ex: MOOD25)" style="margin-bottom:8px">
+      </div>
+      <p style="font-size:12px;font-weight:600;margin-bottom:8px;font-family:'Syne',sans-serif">Paiement</p>
+      <div class="pay-methods">
+        <div class="pay-btn selected" onclick="selPay(this)">📱 Wave</div>
+        <div class="pay-btn" onclick="selPay(this)">🟠 Orange Money</div>
+        <div class="pay-btn" onclick="selPay(this)">🚪 À la livraison</div>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Commander maintenant →</button>
+      <button class="whatsapp-btn" onclick="openWa()"><i class="ti ti-brand-whatsapp"></i> Commander via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bn-btn active" id="bn-home" onclick="showPage('home')"><i class="ti ti-home"></i><span class="bn-label">Accueil</span></button>
+  <button class="bn-btn" id="bn-catalog" onclick="showPage('catalog')"><i class="ti ti-grid-dots"></i><span class="bn-label">Boutique</span></button>
+  <button class="bn-btn" id="bn-detail" onclick="showPage('detail')" style="display:none"><i class="ti ti-tag"></i><span class="bn-label">Produit</span></button>
+  <button class="bn-btn" id="bn-admin" onclick="showPage('admin')"><i class="ti ti-layout-dashboard"></i><span class="bn-label">Admin</span></button>
+  <button class="bn-btn" id="bn-cart" onclick="toggleCart()"><i class="ti ti-shopping-cart"></i><span class="bn-label">Panier</span></button>
+</div>
+
+<script>
+const products=[
+  {id:1,name:"Robe Floral Été",brand:"ZaraMood",cat:"Vêtements",price:28000,old:42000,emoji:"👗",badge:"sale",rating:4.8,reviews:94,colors:["#FF6B8A","#FFF","#2C2C2C"],desc:"Robe légère à imprimé floral, coupe midi fluide. Parfaite pour l'été sénégalais. Matière 100% coton respirant.",flash:true,new:false},
+  {id:2,name:"Sneakers Air Force",brand:"NikeStyle",cat:"Chaussures",price:55000,old:72000,emoji:"👟",badge:"sale",rating:4.9,reviews:217,colors:["#FFF","#000","#FF6B8A"],desc:"Sneakers iconiques au style épuré. Semelle amortie pour un confort optimal toute la journée.",flash:true,new:false},
+  {id:3,name:"Parfum Oud Noir 100ml",brand:"AlArabia",cat:"Parfums",price:35000,old:45000,emoji:"🪔",badge:"hot",rating:4.7,reviews:56,colors:["#C9A84C","#2C2C2C"],desc:"Fragrance orientale luxueuse aux notes de oud, rose et ambre. Tenue exceptionnelle 12h+.",flash:false,new:false},
+  {id:4,name:"Crème Éclat Visage",brand:"GlowSkin",cat:"Cosmétiques",price:12000,old:0,emoji:"✨",badge:"new",rating:4.6,reviews:38,colors:["#FFF","#FFC0CB"],desc:"Crème hydratante enrichie en vitamine C pour un teint lumineux et unifié. Pour tous types de peau.",flash:false,new:true},
+  {id:5,name:"Montre Dorée Premium",brand:"TimeLux",cat:"Accessoires",price:45000,old:65000,emoji:"⌚",badge:"sale",rating:4.9,reviews:142,colors:["#C9A84C","#C0C0C0","#2C2C2C"],desc:"Montre élégante au boîtier doré 316L, bracelet en acier inoxydable. Résistante à l'eau 30m.",flash:true,new:false},
+  {id:6,name:"iPhone 15 Case Luxe",brand:"TechStyle",cat:"Électronique",price:8000,old:12000,emoji:"📱",badge:"sale",rating:4.5,reviews:203,colors:["#2C2C2C","#C9A84C","#FF6B8A"],desc:"Coque premium en cuir véritable pour iPhone 15. Protection anti-choc avec finition luxe.",flash:false,new:false},
+  {id:7,name:"Veste Blazer Classique",brand:"ModeMood",cat:"Vêtements",price:62000,old:85000,emoji:"🧥",badge:"sale",rating:4.7,reviews:71,colors:["#2C2C2C","#C9A84C","#FFF"],desc:"Blazer ajusté en tissu premium. Coupe française moderne pour toutes occasions.",flash:false,new:false},
+  {id:8,name:"Collier Or 18K",brand:"LuxJoy",cat:"Accessoires",price:38000,old:0,emoji:"📿",badge:"new",rating:4.8,reviews:29,colors:["#C9A84C"],desc:"Collier fin en or 18 carats avec pendentif élégant. Certificat d'authenticité inclus.",flash:false,new:true},
+  {id:9,name:"Baskets Urban Runner",brand:"AdiWalk",cat:"Chaussures",price:48000,old:60000,emoji:"🏃",badge:"hot",rating:4.6,reviews:88,colors:["#FFF","#FF6B8A","#2C2C2C"],desc:"Chaussures de running ultra-légères. Semelle Boost pour un amorti exceptionnel.",flash:true,new:false},
+  {id:10,name:"Sérum Vitamine C",brand:"GlowSkin",cat:"Cosmétiques",price:18000,old:24000,emoji:"💆",badge:"sale",rating:4.8,reviews:115,colors:["#FF6B8A","#FFF"],desc:"Sérum concentré anti-âge à 20% de vitamine C pure. Résultats visibles en 2 semaines.",flash:false,new:true},
+  {id:11,name:"Sac à Main Cuir",brand:"BagLux",cat:"Accessoires",price:72000,old:95000,emoji:"👜",badge:"sale",rating:4.9,reviews:47,colors:["#C9A84C","#2C2C2C","#8B4513"],desc:"Sac à main artisanal en cuir naturel. Compartiments pratiques et fermoir doré.",flash:false,new:false},
+  {id:12,name:"Ecouteurs Wireless Pro",brand:"SoundPro",cat:"Électronique",price:32000,old:45000,emoji:"🎧",badge:"hot",rating:4.7,reviews:189,colors:["#2C2C2C","#FFF"],desc:"Écouteurs sans fil ANC 40dB, autonomie 30h. Son Hi-Fi et microphone intégré.",flash:true,new:false},
+];
+
+let cart=[],liked=new Set(),prevPage='home',currentProduct=null;
+
+function fmt(n){return n.toLocaleString('fr-FR')+' FCFA'}
+
+function renderCard(p,dark=false){
+  const disc=p.old?Math.round((1-p.price/p.old)*100):0;
+  const badgeMap={sale:`<span class="product-badge">-${disc}%</span>`,new:`<span class="product-badge badge-new">NOUVEAU</span>`,hot:`<span class="product-badge badge-hot">🔥 HOT</span>`};
+  return`<div class="product-card${dark?' flash-card':''}" onclick="openProduct(${p.id})">
+    <div class="product-img" style="background:${dark?'#1E1E1E':'var(--surface)'}">
+      ${badgeMap[p.badge]||''}
+      <button class="product-wish${liked.has(p.id)?' liked':''}" onclick="event.stopPropagation();toggleLike(${p.id},this)">
+        ${liked.has(p.id)?'❤️':'🤍'}
+      </button>
+      <span style="font-size:52px">${p.emoji}</span>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-brand">${p.brand}</div>
+      <div class="product-price">
+        <span class="price-current">${fmt(p.price)}</span>
+        ${p.old?`<span class="price-old">${fmt(p.old)}</span>`:''}
+      </div>
+      <div class="product-rating"><span class="stars">★★★★★</span>${p.rating} (${p.reviews})</div>
+    </div>
+    <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})"><i class="ti ti-shopping-bag"></i> Ajouter</button>
+  </div>`;
+}
+
+function renderAll(){
+  document.getElementById('flashGrid').innerHTML=products.filter(p=>p.flash).map(p=>renderCard(p,true)).join('');
+  document.getElementById('popularGrid').innerHTML=products.sort((a,b)=>b.reviews-a.reviews).slice(0,4).map(p=>renderCard(p)).join('');
+  document.getElementById('newGrid').innerHTML=products.filter(p=>p.new||p.badge==='new').concat(products.slice(0,2)).slice(0,4).map(p=>renderCard(p)).join('');
+  document.getElementById('catalogGrid').innerHTML=products.map(p=>renderCard(p)).join('');
+  renderAdminOrders();renderChart();
+}
+
+function filterCat(cat,el){
+  document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered=cat==='all'?products:products.filter(p=>p.cat===cat);
+  const activeGrid=document.getElementById('page-catalog').classList.contains('active')?'catalogGrid':'popularGrid';
+  if(document.getElementById('page-catalog').classList.contains('active')){
+    document.getElementById('catalogGrid').innerHTML=filtered.map(p=>renderCard(p)).join('');
+  }
+}
+
+function filterProducts(q){
+  const filtered=q?products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.brand.toLowerCase().includes(q.toLowerCase())||p.cat.toLowerCase().includes(q.toLowerCase())):products;
+  if(document.getElementById('page-catalog').classList.contains('active'))
+    document.getElementById('catalogGrid').innerHTML=filtered.map(p=>renderCard(p)).join('');
+}
+
+function openProduct(id){
+  const p=products.find(x=>x.id===id);
+  currentProduct=p;
+  prevPage=document.querySelector('.page.active').id.replace('page-','');
+  document.getElementById('detailEmoji').textContent=p.emoji;
+  document.getElementById('detailBrand').textContent=p.brand;
+  document.getElementById('detailName').textContent=p.name;
+  document.getElementById('detailRating').textContent=p.rating;
+  document.getElementById('detailReviews').textContent=`(${p.reviews} avis)`;
+  document.getElementById('detailPrice').textContent=fmt(p.price);
+  document.getElementById('detailOld').textContent=p.old?fmt(p.old):'';
+  document.getElementById('detailDesc').textContent=p.desc;
+  const disc=p.old?`-${Math.round((1-p.price/p.old)*100)}%`:'';
+  document.getElementById('detailBadge').textContent=disc||'NEW';
+  document.getElementById('detailBadge').style.background=disc?'var(--um-red)':'var(--um-green)';
+  const cols=document.getElementById('colorOpts');
+  cols.innerHTML=p.colors.map((c,i)=>`<div class="color-opt${i===0?' sel':''}" style="background:${c};border-color:${i===0?'var(--um-gold)':'var(--border)'}" onclick="selOpt(this,'.color-opt')"></div>`).join('');
+  const reviews=[{name:'Aminata D.',rating:5,text:'Superbe qualité ! Livraison rapide, très satisfaite de mon achat.',date:'Il y a 2 jours'},{name:'Moussa K.',rating:4,text:'Bon produit, correspond à la description. Emballage soigné.',date:'Il y a 5 jours'},{name:'Fatou S.',rating:5,text:'Excellent ! Je recommande vivement cette boutique.',date:'Il y a 1 semaine'}];
+  document.getElementById('detailReviewsBlock').innerHTML=reviews.map(r=>`<div class="review-card"><div class="review-header"><span class="reviewer-name">${r.name}</span><span class="review-date">${r.date}</span></div><div class="stars" style="font-size:13px;margin-bottom:4px">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><div class="review-text">${r.text}</div></div>`).join('');
+  document.getElementById('bn-detail').style.display='flex';
+  showPage('detail');
+}
+
+function goBack(){showPage(prevPage);document.getElementById('bn-detail').style.display='none';}
+
+function selOpt(el,selector){document.querySelectorAll(selector).forEach(e=>e.classList.remove('sel'));el.classList.add('sel');}
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const existing=cart.find(c=>c.id===id);
+  if(existing)existing.qty++;
+  else cart.push({...p,qty:1});
+  updateCart();showToast(`${p.name} ajouté au panier ✓`);
+}
+
+function addCurrentToCart(){if(currentProduct)addToCart(currentProduct.id);}
+
+function toggleLike(id,btn){
+  if(liked.has(id)){liked.delete(id);btn.textContent='🤍';btn.classList.remove('liked')}
+  else{liked.add(id);btn.textContent='❤️';btn.classList.add('liked');showToast('Ajouté aux favoris ♥')}
+}
+
+function toggleWish(){showToast('Ajouté aux favoris ♥')}
+
+function updateCart(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,c)=>s+c.qty,0);
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('subTotal').textContent=fmt(total);
+  document.getElementById('totalAmt').textContent=fmt(total);
+  document.getElementById('cartEmpty').style.display=cart.length?'none':'block';
+  document.getElementById('cartTotalSection').style.display=cart.length?'block':'none';
+  document.getElementById('cartItems').innerHTML=cart.map(c=>`<div class="cart-item">
+    <div class="cart-item-img">${c.emoji}</div>
+    <div style="flex:1">
+      <div class="cart-item-name">${c.name}</div>
+      <div class="cart-item-price">${fmt(c.price)}</div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+        <span style="font-weight:700;font-size:14px">${c.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+        <button onclick="removeFromCart(${c.id})" style="background:none;border:none;cursor:pointer;color:var(--um-red);margin-left:8px"><i class="ti ti-trash" style="font-size:14px"></i></button>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function changeQty(id,d){
+  const item=cart.find(c=>c.id===id);
+  if(item){item.qty+=d;if(item.qty<=0)cart=cart.filter(c=>c.id!==id)}
+  updateCart();
+}
+
+function removeFromCart(id){cart=cart.filter(c=>c.id!==id);updateCart();}
+
+function checkout(){showToast('Commande confirmée ! 🎉 Vous recevrez une notification.');cart=[];updateCart();toggleCart();}
+
+function openWa(){showToast('Redirection vers WhatsApp...');}
+
+function selPay(el){document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
+
+function toggleCart(){document.getElementById('cartOverlay').classList.toggle('open');}
+
+function closeCartOnBg(e){if(e.target===document.getElementById('cartOverlay'))toggleCart();}
+
+function toggleSearch(){
+  const s=document.getElementById('searchBar');
+  s.style.display=s.style.display==='none'?'block':'none';
+  if(s.style.display==='block')document.getElementById('searchInput').focus();
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.bn-btn').forEach(b=>b.classList.remove('active'));
+  const nb=document.getElementById('bn-'+id);
+  if(nb)nb.classList.add('active');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+const orders=[
+  {id:'#UM-2847',client:'Aminata Diallo',amount:83000,status:'done',method:'Wave',item:'Robe + Sneakers'},
+  {id:'#UM-2846',client:'Moussa Kouyaté',amount:55000,status:'ship',method:'Orange Money',item:'Air Force'},
+  {id:'#UM-2845',client:'Fatou Sow',amount:47000,status:'wait',method:'Livraison',item:'Montre Dorée'},
+  {id:'#UM-2844',client:'Ibrahim Ndiaye',amount:12000,status:'done',method:'Wave',item:'Crème Visage'},
+  {id:'#UM-2843',client:'Marie Diop',amount:72000,status:'cancel',method:'Orange Money',item:'Sac Cuir'},
+];
+
+const statusMap={done:{class:'status-done',label:'Livré'},ship:{class:'status-ship',label:'En cours'},wait:{class:'status-wait',label:'En attente'},cancel:{class:'status-cancel',label:'Annulé'}};
+
+function renderAdminOrders(){
+  document.getElementById('ordersTable').innerHTML=orders.map(o=>`<div class="order-row">
+    <span class="order-id">${o.id}</span>
+    <div style="flex:1"><div class="order-client">${o.client}</div><div style="font-size:11px;color:var(--muted)">${o.item}</div></div>
+    <span class="status-badge ${statusMap[o.status].class}">${statusMap[o.status].label}</span>
+    <span class="order-amount">${fmt(o.amount)}</span>
+  </div>`).join('');
+}
+
+const revenueData=[{d:'Lun',v:142000},{d:'Mar',v:218000},{d:'Mer',v:185000},{d:'Jeu',v:265000},{d:'Ven',v:310000},{d:'Sam',v:428000},{d:'Dim',v:295000}];
+
+function renderChart(){
+  const max=Math.max(...revenueData.map(d=>d.v));
+  document.getElementById('revenueChart').innerHTML=revenueData.map(d=>`<div class="bar-wrapper">
+    <div style="font-size:9px;color:var(--um-gold);font-weight:700;font-family:'Syne',sans-serif">${Math.round(d.v/1000)}k</div>
+    <div class="bar" style="height:${Math.round(d.v/max*80)}px"></div>
+    <div class="bar-label">${d.d}</div>
+  </div>`).join('');
+}
+
+// Timer
+function startTimer(){
+  let h=2,m=47,s=33;
+  setInterval(()=>{
+    s--;if(s<0){s=59;m--;if(m<0){m=59;h--;if(h<0)h=23}}
+    document.getElementById('th').textContent=String(h).padStart(2,'0');
+    document.getElementById('tm').textContent=String(m).padStart(2,'0');
+    document.getElementById('ts').textContent=String(s).padStart(2,'0');
+  },1000);
+}
+
+renderAll();startTimer();
+</script>
+</body>
+</html>
